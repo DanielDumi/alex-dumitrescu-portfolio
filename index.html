@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alex Dumitrescu, AI video editor</title>
+<meta name="description" content="AI video editor. Vertical Meta ads, product promos and AI music videos, cut with an AI agent and checked frame by frame. Real QC notes and real generation costs.">
+<meta name="claude:search" content="Portfolio of an AI video editor styled like a colour-grading suite: a neutral grey surround, broadcast colour-bar accents and an editing timeline where you switch between four ad openers. It shows vertical Meta ads, a product promo and AI-generated music videos with prompts, a before-and-after fix, QC notes and real generation costs. Also known as a showreel or creative portfolio.">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Alex Dumitrescu, AI video editor">
+<meta property="og:description" content="I cut ads with an AI agent, and I check every frame.">
+<meta property="og:image" content="img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/p-nx-H1_547.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#ads">Skip to the work</a>
+
+<nav class="nav" id="nav" aria-label="Sections">
+  <div class="wrap nav__in">
+    <a class="nav__name" href="#top">Alex Dumitrescu</a>
+    <a href="#ads">Ads</a>
+    <a href="#music">Music videos</a>
+    <a href="#workflow">Workflow</a>
+    <a href="#cost">Cost</a>
+    <a class="nav__cta" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO: the edit suite. Pick an opener on the timeline, scrub it, check the safe zone. -->
+<header class="hero">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <h1>I cut ads with an AI agent, <em>and I check every frame.</em></h1>
+      <p class="lede">The agent generates and edits. I work out what the ad should say, catch the flaws and keep the credit bill low. Here are four versions of one ad. Pick an opener on the timeline, or drag the playhead.</p>
+
+      <div class="tl" id="tl">
+        <div class="tl__head">
+          <h2 class="tl__title">NexTrade, 30 s Meta ad, 9:16</h2>
+          <span class="tc" id="tc" aria-live="off">00:00:00:00</span>
+        </div>
+        <div class="tl__grid" id="grid">
+          <div></div><div class="ruler" id="ruler"></div>
+        </div>
+        <div class="hook">
+          <q id="hq"></q>
+          <p class="small" id="hd"></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="monitor">
+      <div class="monitor__frame" id="monitor">
+        <video id="pv" src="v/nx-H1_547.mp4" poster="img/p-nx-H1_547.webp" muted autoplay loop playsinline preload="auto" aria-label="NexTrade ad, the selected version"></video>
+        <div class="safe" aria-hidden="true">
+          <span class="safe__box"><em>Safe zone 65–1015 × 270–1250 px</em></span>
+        </div>
+        <span class="monitor__tag" id="mtag">V1 · Number</span>
+        <div class="monitor__bar glass">
+          <button class="pill" type="button" id="snd" aria-pressed="false">Sound on</button>
+          <button class="pill" type="button" id="safe" aria-pressed="false">Safe zone</button>
+        </div>
+      </div>
+      <a class="dl" id="dl" href="ads-full/NexTrade_9x16_H1_547.mp4" download>Download this version, 1080×1920</a>
+    </div>
+  </div>
+</header>
+
+<!-- ADS -->
+<section class="sec sec--paper" id="ads">
+  <div class="wrap">
+    <div class="head">
+      <h2>What happens <em>before</em> an ad ships</h2>
+      <p class="lede">After the cut, I read every version as a contact sheet, one frame per second, then test the safe zone and the loudness.</p>
+    </div>
+
+    <div class="qc">
+      <figure class="qc__sheet">
+        <img src="img/qc-sheet.jpg" width="1800" height="960" alt="Contact sheet of the NexTrade ad, one frame per second" loading="lazy" decoding="async">
+        <figcaption class="small">The sheet for the question-hook version: 30 frames, one per second.</figcaption>
+      </figure>
+      <ul class="facts">
+        <li><b>Safe zone</b><span>Captions, logo and button stay between 270 and 1250 px high and 65–1015 px wide, clear of the Reels interface.</span></li>
+        <li><b>Loudness</b><span>−13 LUFS integrated, true peak −1.5 dBTP, with a fade-out on the end card.</span></li>
+        <li><b>Five faults found and fixed</b><span>Promo text cut at the frame edge. A near-empty first frame. A second caption fighting mine. A dark box behind the logo. A one-second shot with almost nothing in it.</span></li>
+        <li><b>Private data out of frame</b><span>The "AI offline" status bar in one recording is cropped out of every frame.</span></li>
+        <li><b>Cost</b><span>0 credits. The ad is cut from the app's real screen recordings, so nothing needed generating.</span></li>
+      </ul>
+    </div>
+
+    <div class="promo">
+      <div class="vp" data-player>
+        <video src="v/nextrade-promo.mp4" poster="img/p-promo.webp" preload="none" playsinline aria-label="NexTrade launch promo, 2 min 25 s"></video>
+      </div>
+      <div class="promo__copy">
+        <h3>The long version: NexTrade launch promo, 2 min 25 s</h3>
+        <p>The ad was cut from this. An agent built it in Remotion from 14 real screen recordings and my own track.</p>
+      </div>
+      <ul class="facts facts--row">
+        <li><b>Treatment before timeline</b><span>Three structures compared. I kept the one that follows the track: overload, the logo on the drop, a tour of the app, and every feature snapping into one grid.</span></li>
+        <li><b>Cuts on the beat</b><span>15 of 17 shot changes land on their exact beat frame. The other two are transitions centred on the beat.</span></li>
+        <li><b>Clipping caught</b><span>The first mix hit 0 dBFS where an impact sat on top of the drop. I turned the hit down and re-rendered at −0.3 dBFS.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- MUSIC -->
+<section class="sec" id="music">
+  <div class="wrap">
+    <div class="head">
+      <h2>VEXA: a pop artist <em>who doesn't exist</em></h2>
+      <p class="lede">Four music videos for an invented artist: one face kept across outfits, sets and two personalities, with the lip sync locked to the song. Every image and clip is generated.</p>
+    </div>
+
+    <div class="feat">
+      <div>
+        <div class="vp" data-player>
+          <video src="v/two-sides.mp4" poster="img/p-twosides.webp" preload="none" playsinline aria-label="TWO SIDES music video, 45 seconds"></video>
+        </div>
+        <div class="refs" id="refs"></div>
+        <p class="small refs__cap">References approved as images before any video: both personalities, the split face, the thrones, the board after 1. e4 d5, the final pair.</p>
+      </div>
+      <div class="feat__copy">
+        <h3>TWO SIDES, 45 s in 11 shots</h3>
+        <p>A shot-by-shot prompt timed to a 116 BPM song. Each shot is given in seconds and tied to a numbered reference. It also sets hard rules: who sings in which shot, what the camera may do, and what must never happen.</p>
+        <blockquote>"There are only ever these two women in the video: never a third person, never a crowd, never extra copies of either of them."</blockquote>
+        <ul class="facts">
+          <li><b>Lip sync only where it can work</b><span>Singing is limited to five shots, all steady and front-on, with nothing crossing the mouth.</span></li>
+          <li><b>Cost</b><span>360 credits: two 45-second renders. The flaw in the second was patched, not re-rolled.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="fix">
+      <div class="fix__copy">
+        <h3>The 180-credit fix that cost nothing</h3>
+        <p>The second render was right except for one detail. After the white pawn moved to e4, a ghost copy stayed behind on e2. Re-rolling would have cost another 180 credits and risked new faults. Instead I patched those four seconds locally.</p>
+        <p class="small">Drag across the frame to compare.</p>
+      </div>
+      <figure class="ba" id="ba">
+        <img src="img/pawn-after.webp" width="960" height="540" alt="Patched: the same frame with e2 empty" loading="lazy" decoding="async">
+        <div class="ba__before"><img src="img/pawn-before.webp" width="960" height="540" alt="As rendered: a duplicate white pawn still on e2" loading="lazy" decoding="async"></div>
+        <div class="ba__line" aria-hidden="true"><span></span></div>
+        <span class="ba__tag ba__tag--l">As rendered</span>
+        <span class="ba__tag ba__tag--r">Patched</span>
+        <input class="ba__range" type="range" min="0" max="100" step="0.5" value="50" aria-label="Compare the rendered frame with the patched frame">
+      </figure>
+    </div>
+
+    <div class="mvs">
+      <article class="mv">
+        <div class="vp" data-player data-preview>
+          <video src="v/chrome-heart.mp4" poster="img/p-chrome.webp" preload="none" playsinline aria-label="Chrome Heart music video, 45 seconds"></video>
+        </div>
+        <h3>Chrome Heart, 45 s</h3>
+        <p>Red-neon performance: singer, dancers, a mirror-tile outfit and a chain set, all on one consistent character.</p>
+      </article>
+      <article class="mv">
+        <div class="vp" data-player data-preview>
+          <video src="v/alter.mp4" poster="img/p-alter.webp" preload="none" playsinline aria-label="Alter music video, 45 seconds"></video>
+        </div>
+        <h3>Alter, 45 s</h3>
+        <p>A second look: a car showroom, a snow stage and a water portal, the face held across every set.</p>
+      </article>
+      <article class="mv">
+        <div class="vp vp--43" data-player data-preview>
+          <video src="v/anime.mp4" poster="img/p-anime.webp" preload="none" playsinline aria-label="Duality, anime cut, 20 seconds"></video>
+        </div>
+        <h3>Duality, anime cut, 20 s</h3>
+        <p>The same story redrawn in anime style for the artist's website.</p>
+      </article>
+    </div>
+
+    <div class="mt">
+      <div class="mt__vid">
+        <video src="v/genjutsu.mp4" poster="img/p-genjutsu.webp" muted loop playsinline preload="none" aria-label="Motion transfer: dance reference on the left, result on the right"></video>
+        <span class="mt__tag mt__tag--l">Reference</span>
+        <span class="mt__tag mt__tag--r">Result</span>
+      </div>
+      <div>
+        <h3>Motion transfer test</h3>
+        <p>A 5-second dance reference on the left, both personalities performing it on the final set on the right. The prompt keeps each woman's outfit and colour on her own side, never swapped or blended.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORKFLOW -->
+<section class="sec sec--paper" id="workflow">
+  <div class="wrap">
+    <div class="head">
+      <h2>From brief <em>to launch folder</em></h2>
+      <p class="lede">I write the direction in plain English and the agent runs the tools and the cut. The order is fixed so that expensive steps only happen once.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <p class="tools"><b>Tools I run through the agent:</b> Claude as the agent; Higgsfield with Happy Wan, Seedream, GPT Image, Nano Banana and Genjutsu motion transfer; Hailuo and Veo 3.1 for tests; Remotion, ffmpeg, librosa for beat analysis, and Manim for animated numbers.</p>
+  </div>
+</section>
+
+<!-- COST -->
+<section class="sec" id="cost">
+  <div class="wrap">
+    <div class="head">
+      <h2>What each piece <em>cost</em></h2>
+      <p class="lede">Higgsfield credits per piece, taken from my account history. Images get approved before video, and a flaw gets patched before anything is re-rolled.</p>
+    </div>
+    <div class="cost" id="bars"></div>
+    <div class="week" id="week"></div>
+    <p class="small">Output for December 9–14, 2026, counted from the file dates.</p>
+  </div>
+</section>
+</main>
+
+<footer class="foot sec--paper" id="contact">
+  <div class="wrap">
+    <h2>Send a brief, <em>get four openers back.</em></h2>
+    <a class="mail" href="mailto:danieldumi14@yahoo.com">danieldumi14@yahoo.com</a>
+    <p class="lede">Alex (Daniel-Alexandru) Dumitrescu. Based in Bucharest, working remote.</p>
+    <div class="links">
+      <button type="button" id="copy">Copy email</button>
+      <a href="https://vexa-two-sides.onrender.com/">VEXA site: TWO SIDES</a>
+      <a href="https://confluenta-2027.onrender.com/">Confluență 2027 event site</a>
+    </div>
+    <p class="small foot__note">VEXA is a fictional artist and all of its media is generative. The NexTrade figures come from a demo journal.</p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
