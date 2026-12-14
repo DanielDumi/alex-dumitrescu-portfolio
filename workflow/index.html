@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How I direct an AI agent: one ad, start to finish</title>
+<meta name="claude:search" content="A case study of an AI video editor's workflow: how an AI agent was directed to cut a 30-second vertical Meta ad with four openers, what it got wrong, and how each fault was found on contact sheets and fixed. Before-and-after frames, a music-energy chart, QC measurements, set in a grey colour-grading-suite style. Also known as a process log or workflow breakdown.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--sur:#2a2c2f;--pan:#33363a;--deep:#222427;--line:#474b50;--ink:#eeece8;--mute:#aeb2b7;--cy:#4cc3d9;--mg:#d35aa8;--ye:#e6c14a;--red:#e2675a;--r:6px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sur);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Saira Condensed",sans-serif;font-weight:700;line-height:1.02;margin:0}
+h2{font-size:clamp(32px,4.6vw,48px)}h3{font-size:23px;font-weight:600}
+p{margin:0}a{color:var(--ink)}
+:focus-visible{outline:2px solid var(--ye);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+.lede{color:var(--mute);max-width:64ch;font-size:17px;margin-top:14px}
+.small{color:var(--mute);font-size:14px}
+img{display:block;width:100%;border-radius:var(--r);background:#000}
+section{padding:80px 0;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:22px 0;border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.top b{font:600 20px "Saira Condensed"}
+.top a{color:var(--mute);font-size:15px}
+.hero{padding:64px 0 72px}
+.hero h1{font-size:clamp(42px,6.6vw,84px);max-width:16ch}
+.log{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.log div{padding:16px 16px 0 0}
+.log b{display:block;font:700 40px/1 "Saira Condensed"}
+.log span{color:var(--mute);font-size:15px}
+@media(max-width:700px){.log{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<div class="top"><div class="wrap"><b>Alex Dumitrescu</b><a href="../">Back to the portfolio</a></div></div>
+<header class="hero"><div class="wrap">
+  <h1>How I direct an AI agent: one ad, start to finish.</h1>
+  <p class="lede">This is the real log of the NexTrade ad in my portfolio, made on December 14, 2026 in one session with Claude as the agent. It shows what I asked for, what the agent did, five things it got wrong, and how I caught and fixed each one.</p>
+  <div class="log">
+    <div><b>~20 min</b><span>from approving the plan to four finished versions</span></div>
+    <div><b>4</b><span>versions: one 24 s body, four 6 s openers</span></div>
+    <div><b>5</b><span>faults caught on contact sheets before delivery</span></div>
+    <div><b>0</b><span>generation credits: cut from real footage</span></div>
+  </div>
+</div></header>
+
+<style>
+.brief{background:var(--deep);border:1px solid var(--line);border-left:3px solid var(--cy);border-radius:var(--r);padding:22px 24px;margin-top:28px;max-width:78ch}
+.brief p+p{margin-top:12px}
+.brief b{font-weight:600}
+</style>
+<section><div class="wrap">
+  <h2>The direction I gave</h2>
+  <p class="lede">I had no credits left, so the brief was to make the ad from material I already had. Written as a brief, it said:</p>
+  <div class="brief">
+    <p><b>Goal.</b> A 30-second Meta ad for NexTrade, 1080×1920, cut from my 2:25 promo and the app's screen recordings. No new generations.</p>
+    <p><b>Structure.</b> Four openers of about 6 seconds, each with its own footage and hook, then one shared body. Each opener must end on the music drop, so the logo lands on the hit.</p>
+    <p><b>Rules.</b> Word-by-word captions with key words highlighted. Everything that matters inside the Reels safe zone. An end card with one button. Loudness right for Meta. Never show private data from the recordings.</p>
+  </div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;margin-top:36px;align-items:start}
+.energy{display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:16px;border-bottom:1px solid var(--line);position:relative}
+.energy i{flex:1;background:#4c5056;border-radius:2px 2px 0 0}
+.energy i.hit{background:var(--ye)}
+.ax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:6px}
+pre{background:var(--deep);border:1px solid var(--line);border-radius:var(--r);padding:16px;overflow-x:auto;font-size:13.5px;line-height:1.5;margin:16px 0 0;color:#dcdad5}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section><div class="wrap">
+  <h2>What the agent did first</h2>
+  <p class="lede">Before cutting anything, the agent read the footage and measured the music. I checked its reading against the frames.</p>
+  <div class="two">
+    <div>
+      <h3>It read the footage as contact sheets</h3>
+      <p class="small" style="margin-top:6px">A frame every 2 seconds of the 2:25 promo, plus a sheet for each of the 14 recordings. That's how it picked the in-points and found a status bar that had to stay out of frame.</p>
+      <img src="img/footage-sheet.jpg" alt="Contact sheet of the promo, one frame every two seconds" loading="lazy" style="margin-top:14px">
+    </div>
+    <div>
+      <h3>It found the drop in the track</h3>
+      <p class="small" style="margin-top:6px">Loudness per half second of the first 24 seconds of the song. The drop arrives at 16.0 s. The music starts at 10 s, so in every version the drop falls exactly on the cut from opener to body, at 6.0 s.</p>
+      <div class="energy" id="energy" role="img" aria-label="Music loudness rises sharply at 16 seconds"></div>
+      <div class="ax"><span>0 s</span><span>drop at 16 s</span><span>24 s</span></div>
+      <pre>openers end at 6.0 s  →  music offset 10 s  →  drop (16 s) lands on 6.0 s
+body: logo 6–8 · equity 8–11 · calendar 11–13.5 · coach 13.5–17
+      −22R 17–19 · vision 19–23 · psych coach 23–26 · end card 26–30</pre>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.faults{display:grid;gap:44px;margin-top:40px}
+.fault{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,190px) minmax(0,190px);gap:22px;align-items:start;padding-top:24px;border-top:1px solid var(--line)}
+.fault h3 span{color:var(--mute);font-weight:500;margin-right:8px}
+.fault p{color:var(--mute);font-size:15px;margin-top:8px}
+.fault p b{color:var(--ink);font-weight:600}
+.fault figure{margin:0}
+.fault img{aspect-ratio:9/16;object-fit:cover;border:2px solid transparent}
+.fault .bad img{border-color:var(--red)}
+.fault .ok img{border-color:var(--cy)}
+.fault figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+@media(max-width:760px){.fault{grid-template-columns:repeat(2,minmax(0,1fr))}.fault>div{grid-column:1/-1}}
+</style>
+<section><div class="wrap">
+  <h2>Five things it got wrong, and the fix for each</h2>
+  <p class="lede">After every render I read a contact sheet of each version, one frame per second, and looked at the first frames of each opener on their own. That's where these showed up.</p>
+  <div class="faults" id="faults"></div>
+</div></section>
+
+<style>
+.qc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px;margin-top:36px;align-items:start}
+.meas{margin:0;padding:0;list-style:none}
+.meas li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.meas li b{font:600 22px "Saira Condensed";white-space:nowrap}
+.meas li span{color:var(--mute)}
+@media(max-width:860px){.qc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section><div class="wrap">
+  <h2>Measured, not eyeballed</h2>
+  <p class="lede">The final check on all four files, before they went to the review folder.</p>
+  <div class="qc">
+    <div>
+      <img src="img/safezone.jpg" alt="Two frames with the safe zone drawn in red; captions and the button sit inside it" loading="lazy">
+      <p class="small" style="margin-top:8px">The safe zone drawn over a body frame and the end card. Captions, logo and button all sit inside it.</p>
+    </div>
+    <ul class="meas">
+      <li><span>Length, all four versions</span><b>30.000 s</b></li>
+      <li><span>Integrated loudness</span><b>−13.0 LUFS</b></li>
+      <li><span>True peak</span><b>−1.5 dBTP</b></li>
+      <li><span>Frame</span><b>1080×1920, 30 fps</b></li>
+      <li><span>Opener to body cut</span><b>on the drop, 6.0 s</b></li>
+      <li><span>Private data on screen</span><b>none</b></li>
+    </ul>
+  </div>
+  <div class="two" style="margin-top:56px">
+    <div>
+      <h3>What I'd change next time</h3>
+      <p class="lede" style="font-size:16px">I'd run loudness in two passes, to land on −14 instead of −13. And with credits available, I'd add an ElevenLabs voiceover so the captions follow spoken words instead of carrying the message alone.</p>
+    </div>
+    <div>
+      <h3>The same habit on generated video</h3>
+      <p class="lede" style="font-size:16px">In my TWO SIDES music video, a ghost pawn stayed on e2 for about four seconds. I patched those frames instead of re-rolling the 45-second clip, which saved 180 credits.</p>
+      <div class="two" style="margin-top:14px;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))">
+        <img src="img/pawn-before.webp" alt="Ghost pawn on e2" loading="lazy"><img src="img/pawn-after.webp" alt="e2 empty after the patch" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+footer{padding:64px 0 90px;border-top:1px solid var(--line);background:var(--deep)}
+footer a.mail{font:600 clamp(22px,3vw,34px) "Saira Condensed";text-decoration:none;border-bottom:3px solid var(--ye)}
+</style>
+<footer><div class="wrap">
+  <h2>See the finished ads</h2>
+  <p class="lede">All four versions, the long promo and the music videos are in <a href="../">my portfolio</a>.</p>
+  <p style="margin-top:26px"><a class="mail" href="mailto:danieldumi14@yahoo.com">danieldumi14@yahoo.com</a></p>
+</div></footer>
+
+<script>
+{
+const e=[-25.3,-24.4,-25.0,-25.0,-24.7,-23.5,-23.7,-23.6,-24.4,-23.7,-23.0,-22.0,-22.4,-22.5,-22.1,-21.9,-22.9,-22.9,-21.8,-22.0,-20.6,-19.8,-19.2,-19.5,-23.6,-22.1,-21.7,-22.0,-21.9,-22.0,-20.6,-17.8,-13.2,-13.1,-13.7,-13.5,-13.1,-13.6,-13.3,-13.2,-13.1,-13.9,-13.4,-13.8,-13.5,-13.5,-13.6,-13.3];
+document.getElementById('energy').innerHTML=e.map((v,i)=>`<i class="${i>=32?'hit':''}" style="height:${Math.max(4,(v+27)/14*100)}%"></i>`).join('');
+const F=[
+ ["Text cut off at the frame edge","The promo's line under the 547 counter ran past the crop, so the ad read \"trying to tell you som\".","I widened the crop and letterboxed it inside the panel instead of zooming, so the whole line shows."],
+ ["An empty first frame","The question opener started a second before the typing, so the first frame was a dark, empty box. That's the frame that has to stop the scroll.","I moved the in-point to where the question is already being typed."],
+ ["Two captions fighting","At the end of the question opener, the promo's own caption slid in under mine, cut off at the edge.","I cropped the promo above its caption line, so only my caption is on screen."],
+ ["A dark box behind the logo","On the end card, the logo sat in a visible dark square. The cause was in the code: the fade replaced the logo's rounded mask with a flat alpha value.","The fix multiplies the mask by the fade instead of replacing it. I re-rendered and checked the frame up close."],
+ ["A shot with almost nothing in it","Right after the drop, the logo shrank to a small icon for about a second before the wordmark arrived. On the sheet it read as an empty panel.","I split it into two beats: the big icon hit on the drop, then a jump cut straight to the wordmark."]];
+document.getElementById('faults').innerHTML=F.map(([t,a,b],i)=>`<div class="fault"><div><h3><span>${i+1}</span>${t}</h3><p><b>What went wrong.</b> ${a}</p><p><b>Fix.</b> ${b}</p></div><figure class="bad"><img src="img/f${i+1}-before.webp" alt="Before: ${t}" loading="lazy"><figcaption>Before</figcaption></figure><figure class="ok"><img src="img/f${i+1}-after.webp" alt="After the fix" loading="lazy"><figcaption>After</figcaption></figure></div>`).join('');
+}
+</script>
+</body>
+</html>
